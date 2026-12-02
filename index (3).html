@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plate Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Little Joys look: warm cream, bold green / red / yellow, chunky rounded shapes ===== */
+:root{
+ --bg:#fffdf5;--bg2:#f6f1e7;--card:#ffffff;--ink:#2b4236;--mut:#6f766b;--line:rgba(43,66,54,.13);
+ --acc:#0a8446;--acc2:rgba(10,144,74,.12);--warn:#c8372b;--warn2:rgba(217,58,48,.1);--mid:#9a6a00;--mid2:rgba(247,214,90,.4);
+ --green:#08904a;--green2:#066f38;--red:#d93a30;--yellow:#f7d65a;--blue:#3a6fd8;
+ --shadow:0 10px 28px rgba(43,66,54,.09);
+ --disp:"Baloo 2","Fredoka","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+ --body:"Nunito","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+ --scr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><g fill='none' stroke='%23ebe3d0' stroke-width='7' stroke-linecap='round'><path d='M30 70c0-35 40-55 85-50s65 30 55 60-40 45-85 40-55-20-55-50z'/><path d='M40 60l40-30M50 85l70-55M65 105l85-70M95 112l60-48M125 110l35-26'/></g></svg>")
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#0e1913;--bg2:#13241b;--card:rgba(255,255,255,.065);--ink:#f3f1e6;--mut:#9fb0a6;--line:rgba(255,255,255,.13);
+ --acc:#66da98;--acc2:rgba(102,218,152,.15);--warn:#ff8f7d;--warn2:rgba(255,120,100,.14);--mid:#f4cf58;--mid2:rgba(247,214,90,.15);
+ --shadow:none;
+ --scr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><g fill='none' stroke='%231a2e23' stroke-width='7' stroke-linecap='round'><path d='M30 70c0-35 40-55 85-50s65 30 55 60-40 45-85 40-55-20-55-50z'/><path d='M40 60l40-30M50 85l70-55M65 105l85-70M95 112l60-48M125 110l35-26'/></g></svg>")}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{min-height:100%;display:flex;flex-direction:column;font:15px/1.55 var(--body);background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 1px 1px,rgba(43,66,54,.06) 1.2px,transparent 1.8px) 0 0/24px 24px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+h1,h2,.big{font-family:var(--disp);font-weight:700;letter-spacing:-.01em}
+h1{font-size:34px;line-height:1.1}h2{font-size:22px;line-height:1.2}h3{font-size:16px;font-weight:700;font-family:var(--disp)}
+.mut{color:var(--mut)}.sm{font-size:13.5px}
+main>p.mut:first-child{display:inline-block;text-transform:none;letter-spacing:0;font-size:13px;font-weight:800;background:var(--yellow);color:#4a3a00;padding:4px 14px;border-radius:99px;margin-bottom:12px;rotate:-1.5deg}
+#shell{flex:1;min-height:0}
+main{width:100%;max-width:640px;margin:0 auto;padding:28px 22px 56px}
+main>*,.two>*{animation:in .6s cubic-bezier(.2,.7,.2,1) both}.two>*:nth-child(2){animation-delay:.06s}.two>*:nth-child(3){animation-delay:.12s}.two>*:nth-child(4){animation-delay:.18s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* header + decoration */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--bg2)}
+.logo{font-family:var(--disp);font-weight:800;font-size:26px;line-height:.8;letter-spacing:-.01em}
+.logo span{display:block}.logo b{display:inline-block;rotate:var(--r)}
+.logo .l2{margin-left:12px}
+.logo.mono{color:#fff;font-size:24px}.logo.mono span{display:inline;margin:0}.logo.mono .l2{margin-left:.25em}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:var(--acc);background:var(--card);border:1.5px solid var(--line);padding:7px 14px;border-radius:99px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px var(--acc2)}
+.deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.deco .s{position:absolute;background:var(--scr) center/contain no-repeat;width:190px;height:133px}
+.deco .s1{left:-50px;top:70px}.deco .s2{right:-70px;top:44%;width:230px;height:161px}.deco .s3{left:6%;bottom:4%;width:230px;height:161px}
+.deco svg{position:absolute;overflow:visible}
+.deco .d1{right:9%;top:110px;width:52px}.deco .d2{right:19%;top:64%;width:34px}.deco .d3{right:5%;bottom:18%;width:40px}.deco .d4{left:3%;top:46%;width:30px}.deco .d5{right:30%;bottom:6%;width:46px}
+.tile{display:none}
+
+/* cards */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.stack>*+*{margin-top:14px}.row{display:flex;align-items:center;gap:14px}.sp{justify-content:space-between}.grow{flex:1}
+.card:has(.pill.ok){border-top:5px solid var(--green)}.card:has(.pill.mid){border-top:5px solid var(--yellow)}.card:has(.pill.bad){border-top:5px solid var(--red)}
+
+/* buttons, chips, inputs */
+.btn{background:var(--green);color:#fff;padding:14px 26px;border-radius:99px;font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.2;letter-spacing:.01em;box-shadow:0 8px 18px rgba(8,144,74,.28);transition:translate .2s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--green2);translate:0 -2px;box-shadow:0 12px 22px rgba(8,144,74,.32)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--green);box-shadow:none;padding:12px 22px}.btn.ghost:hover{background:var(--acc2);translate:0 -2px}.btn.block{width:100%}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.ok{background:var(--acc2);color:var(--acc)}.mid{background:var(--mid2);color:var(--mid)}.bad{background:var(--warn2);color:var(--warn)}
+.chip{padding:9px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:700;transition:.2s}
+.chip:hover{border-color:var(--green);translate:0 -1px}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:18px 0 8px}
+input,select{width:100%;padding:14px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.dots{display:flex;gap:8px;margin-bottom:30px}.dots i{height:8px;flex:1;background:var(--line);border-radius:8px;transition:background .3s}
+.dots i.on{background:var(--green)}.dots i.on:nth-child(2){background:var(--yellow)}.dots i.on:nth-child(3){background:var(--red)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;background:var(--bg2);border-radius:99px;padding:4px;gap:2px}
+.seg button{padding:8px 0;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--mut);transition:.2s}.seg button:hover{color:var(--ink)}.seg button.on{background:var(--green);color:#fff;box-shadow:0 4px 10px rgba(8,144,74,.28)}
+.food{padding:15px 0;border-bottom:2px dashed var(--line)}.food:last-child{border:0;padding-bottom:0}.food:first-of-type{padding-top:0}
+.em{font:800 19px var(--disp);width:42px;height:42px;display:grid;place-items:center;background:var(--acc2);color:var(--acc);border-radius:50%;flex:none}
+.food:nth-of-type(4n+2) .em{background:rgba(247,214,90,.4);color:#7a5800}
+.food:nth-of-type(4n+3) .em{background:var(--warn2);color:var(--warn)}
+.food:nth-of-type(4n) .em{background:rgba(58,111,216,.14);color:var(--blue)}
+.ring{width:56px;height:56px;flex:none;position:relative}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px var(--disp)}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#53c76a);border-radius:9px;transition:width .6s}
+.cnt{display:flex;align-items:center;gap:12px}.cnt button{width:34px;height:34px;border-radius:50%;border:2px solid var(--green);color:var(--acc);font-size:18px;font-weight:800;line-height:1;transition:.2s}.cnt button:hover{background:var(--acc2)}.cnt button:last-of-type{background:var(--green);color:#fff}.cnt button:last-of-type:hover{background:var(--green2)}.cnt button:active{transform:scale(.9)}.cnt span{min-width:18px;text-align:center;font-weight:800}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:106px}
+.week button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%;padding:6px 0;border-radius:16px;font-size:12px;font-weight:700;color:var(--mut);transition:background .2s}
+.week button:hover{background:var(--acc2)}
+.week i{width:100%;max-width:14px;border-radius:8px;background:var(--line);min-height:6px;transition:height .5s}.week .on i{background:var(--green)}.week .sel{color:var(--acc);font-weight:800;background:var(--acc2)}
+.big{font-size:64px;line-height:1;font-weight:800}
+
+/* hero + do / don't cards */
+.hero{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:0;border-radius:30px;position:relative;overflow:hidden;box-shadow:0 16px 34px rgba(8,144,74,.28)}
+.hero::after{content:"";position:absolute;right:-50px;top:-60px;width:210px;height:210px;border-radius:50%;background:rgba(247,214,90,.24)}
+.hero::before{content:"";position:absolute;left:-34px;bottom:-54px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.1)}
+.hero>*{position:relative;z-index:1}.hero h2{color:#fff}.hero .big{color:#ffe27a}
+.hero .btn{background:var(--yellow);color:#33400f;box-shadow:0 8px 18px rgba(0,0,0,.18)}.hero .btn:hover{background:#ffe27a}.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.do,.dont{border:0;color:#fff;transition:rotate .25s}
+.do{background:linear-gradient(145deg,var(--green),var(--green2));rotate:-1.2deg;box-shadow:0 14px 28px rgba(8,144,74,.24)}
+.dont{background:var(--red);rotate:1.2deg;box-shadow:0 14px 28px rgba(217,58,48,.22)}
+.do:hover,.dont:hover{rotate:0deg}
+.do h3,.dont h3{color:#fff;font-size:19px}.do .mut,.dont .mut{color:rgba(255,255,255,.95);font-weight:600}
+.do h3::before,.dont h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;vertical-align:middle;background:var(--yellow)}
+.card.bad{background:var(--warn2);color:var(--ink);border:2px solid rgba(217,58,48,.3)}.card.bad h3{color:var(--warn)}
+.two{display:grid;gap:14px}
+#report{display:none}
+
+/* navigation */
+nav{position:fixed;z-index:5;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:8px;border-radius:32px;background:var(--card);border:1.5px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 34px rgba(43,66,54,.18);max-width:440px;margin:0 auto}
+@media(prefers-color-scheme:dark){nav{background:#18291f}}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--mut);padding:8px 14px;border-radius:24px;transition:.2s}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:var(--acc2);color:var(--acc)}
+nav button.on{color:#fff;background:var(--green)}.brand{display:none}
+.mk{display:inline-block;width:16px;height:16px;border:2.4px solid var(--green);border-radius:50%;margin-right:10px;vertical-align:-1px;position:relative}.mk::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--yellow)}
+.fab{position:fixed;z-index:6;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}.fab .btn{pointer-events:auto;box-shadow:0 14px 30px rgba(8,144,74,.4)}
+
+/* footer */
+.foot{margin-top:26px;background:var(--green2);color:#fff;border-radius:38px 38px 0 0;padding:30px 24px calc(120px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.foot::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(247,214,90,.16)}
+.foot-in{position:relative;z-index:1;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.foot p{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9)}
+.foot .dotsrow{display:flex;gap:8px}.foot .dotsrow i{width:14px;height:14px;border-radius:50%;background:var(--yellow)}.foot .dotsrow i:nth-child(2){background:var(--red)}.foot .dotsrow i:nth-child(3){background:#fff}.foot .dotsrow i:nth-child(4){background:var(--blue)}
+
+@media(max-width:520px){h1{font-size:30px}.big{font-size:56px}.deco .d1,.deco .d2{display:none}}
+@media(min-width:900px){
+ body{padding-left:260px}
+ body:has(#nav[style*="none"]){padding-left:0}
+ .top{display:none}body:has(#nav[style*="none"]) .top{display:flex;padding:14px 40px}
+ nav{top:0;left:0;bottom:0;right:auto;width:260px;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;gap:6px;padding:40px 20px;border:0;border-right:2px dashed var(--line);border-radius:0;background:var(--bg2);box-shadow:none;backdrop-filter:none}
+ nav button{flex-direction:row;gap:14px;font-size:15px;padding:12px 18px;width:100%;justify-content:flex-start;border-radius:99px}
+ .brand{display:block;font-family:var(--disp);font-weight:800;font-size:26px;color:var(--acc);padding:0 16px 34px}.brand small{display:block;font:700 12.5px var(--body);color:var(--mut);margin-top:4px;padding-left:26px}
+ main{max-width:1020px;padding:56px 56px 56px}
+ .two{grid-template-columns:1fr 1fr;gap:18px}.span2{grid-column:1/-1}
+ .fab{left:260px;bottom:36px}h1{font-size:46px}
+ .foot{padding-bottom:34px}.foot-in{max-width:1020px}
+ body:has(#nav[style*="none"]) .foot-in{max-width:640px}
+ body:has(#nav[style*="none"]) main{max-width:640px;padding-top:40px}
+}
+@media(min-width:1100px){
+ .tile{position:fixed;z-index:0;width:196px;padding:12px 12px 16px;border-radius:30px;color:#fff;font:800 17px/1.2 var(--disp);text-align:center;box-shadow:0 18px 36px rgba(43,66,54,.16)}
+ .tile .ph{height:128px;border-radius:22px 40px 22px 40px;background:#fffdf5;display:grid;place-items:center;font-size:62px;margin-bottom:12px}
+ body:has(#nav[style*="none"]) .tile{display:block}
+ .tile.t1{background:var(--green);left:6%;top:24%;rotate:-8deg}
+ .tile.t2{background:var(--yellow);color:#33400f;right:7%;top:16%;rotate:7deg}
+ .tile.t3{background:var(--red);right:11%;top:58%;rotate:-5deg}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{padding:0;background:#fff;color:#000}body::before{display:none}#shell{display:none}#report{display:block;font-family:Georgia,serif;padding:30px}#report table{width:100%;border-collapse:collapse;margin:12px 0}#report td,#report th{border-bottom:1px solid #ccc;padding:7px;text-align:left}}
+@media print{.top,.deco,.foot,.tile{display:none!important}}
+</style></head><body>
+<header class="top"><div class="logo " role="img" aria-label="Little Joys"><span class="l1" aria-hidden="true"><b style="color:#3a6fd8;--r:-7deg">L</b><b style="color:#0b9d51;--r:5deg">i</b><b style="color:#e5453a;--r:-4deg">t</b><b style="color:#f0b429;--r:6deg">t</b><b style="color:#0b9d51;--r:-5deg">l</b><b style="color:#3a6fd8;--r:4deg">e</b></span><span class="l2" aria-hidden="true"><b style="color:#3a6fd8;--r:-7deg">J</b><b style="color:#e5453a;--r:5deg">o</b><b style="color:#0b9d51;--r:-4deg">y</b><b style="color:#3a6fd8;--r:6deg">s</b></span></div><span class="tag">Plate Check</span></header>
+<div class="deco" aria-hidden="true">
+<span class="s s1"></span><span class="s s2"></span><span class="s s3"></span>
+<svg class="d1" viewBox="0 0 60 60" fill="none" stroke="#e5453a" stroke-width="5" stroke-linecap="round"><path d="M30 30c0-5 6-5 6 0s-9 8-14 2-2-18 12-18 22 14 18 26"/></svg>
+<svg class="d2" viewBox="0 0 40 40" fill="#f0b429"><path d="M20 2l4 14 14 4-14 4-4 14-4-14L2 20l14-4z"/></svg>
+<svg class="d3" viewBox="0 0 40 40" fill="none" stroke="#3a6fd8" stroke-width="4.5" stroke-linecap="round"><path d="M6 12l22-6M4 22l26-4M10 32l18-8"/></svg>
+<svg class="d4" viewBox="0 0 40 40" fill="none" stroke="#0b9d51" stroke-width="5"><circle cx="20" cy="20" r="12"/></svg>
+<svg class="d5" viewBox="0 0 60 30" fill="none" stroke="#f0b429" stroke-width="5" stroke-linecap="round"><path d="M4 18c8-14 14 14 22 0s14 14 22 0"/></svg>
+</div>
+<div class="tile t1" aria-hidden="true"><div class="ph">🥗</div>Check the plate</div>
+<div class="tile t2" aria-hidden="true"><div class="ph">🍌</div>Spot the gaps</div>
+<div class="tile t3" aria-hidden="true"><div class="ph">🥛</div>Track the week</div>
+<div id="shell"><nav id="nav"></nav><main id="main"></main><div class="fab" id="fab"></div></div>
+<div id="report"></div>
+<footer class="foot"><div class="foot-in"><div class="logo mono" role="img" aria-label="Little Joys"><span class="l1">Little</span><span class="l2">Joys</span></div><p>Plate Check by Little Joys · nutrition clarity. Guidance only, not a diagnosis.</p><div class="dotsrow" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></footer>
+<script>
+// ---- DATA (approximate placeholders: verify against ICMR-NIN 2020 and IFCT 2017 before real use) ----
+const N=[["iron","Iron","mg"],["ca","Calcium","mg"],["pro","Protein","g"],["d","Vitamin D","µg"],["b12","Vitamin B12","µg"]];
+// id,name,emoji,type(v=veg,e=egg,n=non-veg), serving, iron,ca,pro,d,b12
+const F=[["roti","Roti / paratha","🫓","v","1 roti",1,10,3,0,0],["rice","Rice","🍚","v","1 katori",.4,10,3.5,0,0],["idli","Idli / dosa","🥞","v","2 pcs",.6,15,4,0,0],["dal","Dal / legumes","🥣","v","1 katori",1.5,25,6,0,0],["greens","Green leafy veg","🥬","v","½ katori",1.5,70,1.5,0,0],["ragi","Ragi","🌾","v","1 roti / bowl",1.5,130,2.8,0,0],["paneer","Paneer","🧀","v","30 g",.1,70,5.4,0,.2],["curd","Curd / dahi","🥛","v","1 katori",.1,120,3.5,0,.4],["milk","Milk","🍼","v","1 glass",.1,240,6.5,.1,.8],["nuts","Peanuts / nuts","🥜","v","a handful",.4,13,4,0,0],["banana","Banana / fruit","🍌","v","1 pc",.3,6,1,0,0],["egg","Egg","🥚","e","1 egg",1,25,6,1,.5],["meat","Chicken / fish","🍗","n","50 g",.6,10,11,.5,.4]];
+const W=[0,1.5,4,7],FQ=["Never","1–2/wk","3–5/wk","Daily"],ADD=7; // ADD = extra servings/week allowed per accepted food when testing "can food fix this?"
+const GOALS=["Fix iron","More calcium","Picky eating","Gain weight","Stronger bones","Better energy"];
+const need=(c)=>{const a=c.age,w=c.weight;return{iron:a<4?8:a<7?11:a<10?15:16,ca:a<4?500:a<7?550:a<10?650:850,pro:Math.round(w*(a<4?1.1:.9)),d:10,b12:a<4?1.2:a<7?2.2:a<10?3.2:4.5}};
+const ok=(f,c)=>f[3]=="v"||(f[3]=="e"&&c.diet!="veg")||c.diet=="non";
+const NM={iron:5,ca:6,pro:7,d:8,b12:9};
+// ---- STATE ----
+let S;try{S=JSON.parse(localStorage.getItem("pc")||"null")}catch(e){S=null}
+S=S||{child:null,checks:[],logs:{}};
+const save=()=>{try{localStorage.setItem("pc",JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toLocaleDateString("en-CA");
+let view=location.hash.slice(1)||"home",step=0,draft={},ob={goals:[]},day=today(),vi=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const fmtD=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+// ---- LOGIC ----
+function calc(freq,c){const nd=need(c),r={};N.forEach(([k])=>{let t=0;F.forEach(f=>{if(ok(f,c))t+=f[NM[k]]*W[freq[f[0]]||0]/7});r[k]={have:t,need:nd[k],cov:t/nd[k]}});
+ const acc=F.filter(f=>ok(f,c)&&(freq[f[0]]||0)>0);
+ N.forEach(([k])=>{const x=r[k];x.st=x.cov>=1?"ok":x.cov>=.7?"mid":"bad";if(x.cov<1){const top=acc.map(f=>[f,f[NM[k]]/nd[k]]).sort((a,b)=>b[1]-a[1]).slice(0,2).filter(p=>p[1]>0);const add=top.reduce((s,p)=>s+p[1]*ADD/7,0);x.fix=x.cov+add>=.9&&top.length>0;x.top=top.map(p=>p[0])}});
+ const flags=[];if(acc.length<6)flags.push("Your child accepts fewer than 6 foods from this list.");if(c.growth)flags.push("You mentioned a growth or weight concern.");
+ return{r,flags,score:Math.round(N.reduce((s,[k])=>s+Math.min(r[k].cov,1),0)/N.length*100)}}
+const dayCov=(c,log)=>{const nd=need(c);return N.map(([k])=>{let t=0;F.forEach(f=>{t+=f[NM[k]]*(log[f[0]]||0)});return Math.min(t/nd[k],1)})};
+// ---- UI HELPERS ----
+const ring=(p,st)=>{const c=`var(--${st=="ok"?"acc":st=="mid"?"mid":"warn"})`,L=2*Math.PI*24;return`<div class="ring"><svg viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="30" r="24" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="30" cy="30" r="24" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-Math.min(p,1))}" transform="rotate(-90 30 30)"/></svg><b>${Math.round(p*100)}%</b></div>`};
+const TIPS=[["Offer a new food 10–15 times, in tiny portions, without pressure.","Don’t force, bribe with sweets or say “finish your plate”."],["Pair iron foods (dal, greens, ragi) with something sour like lemon or tomato.","Don’t give tea or coffee around meals; it blocks iron absorption."],["Let your child help wash, stir or serve; kids eat what they touch.","Don’t make separate “kid food” every time; one family meal with one safe food."],["Sneak ragi into roti dough, dosa batter or porridge.","Don’t replace meals with milk or packaged snacks."]];
+const I={home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',track:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>'};
+function nav(){const t=[["home",I.home,"Home"],["check",I.check,"Plate Check"],["track",I.track,"Tracker"],["me",I.me,"Profile"]];
+ $("#nav").innerHTML=`<div class="brand"><i class="mk"></i>Plate Check<small>Little Joys · nutrition clarity</small></div>`+t.map(x=>`<button data-go="${x[0]}" class="${view==x[0]||(view=="results"&&x[0]=="check")?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
+ $("#nav").style.display=S.child?"":"none"}
+// ---- VIEWS ----
+function onboard(){const dots=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+ if(step==0)return`${dots}<h1>Know what your child’s plate is missing.</h1><p class="mut" style="margin:10px 0 20px">Two minutes. No daily logging needed. Honest answers, even when the answer is “no product needed”.</p>
+ <div class="stack"><div class="card do"><h3>Do</h3><p class="sm mut">Answer for a typical week, not a perfect one. Add foods your child already accepts first.</p></div>
+ <div class="card dont"><h3>Don’t</h3><p class="sm mut">Don’t force-feed or compare with other children. This is guidance, not a diagnosis.</p></div>
+ <label>Your name</label><input id="pn" placeholder="e.g. Priya" value="${esc(ob.parent||"")}"><button class="btn block" style="margin-top:18px" data-act="ob1">Get started</button></div>`;
+ if(step==1){const o=ob;return`${dots}<h1>About your child</h1><div class="stack"><div><label>Child’s name</label><input id="cn" value="${esc(o.name||"")}" placeholder="Name"></div>
+ <div class="row"><div class="grow"><label>Age (years)</label><select id="ca">${[...Array(14)].map((_,i)=>`<option ${o.age==i+2?"selected":""}>${i+2}</option>`).join("")}</select></div><div class="grow"><label>Weight (kg)</label><input id="cw" type="number" min="5" max="80" step=".1" value="${o.weight||""}" placeholder="14.5"></div></div>
+ <label>Food preference</label><div class="chips">${[["veg","Vegetarian"],["egg","Eggetarian"],["non","Non-veg"]].map(d=>`<button class="chip ${o.diet==d[0]?"on":""}" data-diet="${d[0]}">${d[1]}</button>`).join("")}</div>
+ <label>Any growth or weight concern raised by a doctor?</label><div class="chips">${[[0,"No"],[1,"Yes"]].map(d=>`<button class="chip ${(+!!o.growth)==d[0]&&o.gset?"on":""}" data-gr="${d[0]}">${d[1]}</button>`).join("")}</div>
+ <button class="btn block" style="margin-top:18px" data-act="ob2">Continue</button></div>`}
+ return`${dots}<h1>What do you want to work on?</h1><p class="mut" style="margin:8px 0 18px">Pick any. We’ll tailor your tips.</p><div class="chips">${GOALS.map(g=>`<button class="chip ${ob.goals.includes(g)?"on":""}" data-goal="${g}">${g}</button>`).join("")}</div><button class="btn block" style="margin-top:26px" data-act="ob3">Start Plate Check</button>`}
+function home(){const c=S.child,L=S.checks.at(-1),k=TIPS[new Date().getDate()%TIPS.length],due=!L||(Date.now()-new Date(L.date))/864e5>90,res=L&&calc(L.freq,c),lg=S.logs[today()];
+ return`<p class="mut">Hello ${esc(S.parent)}</p><h1>${esc(c.name)}’s nutrition</h1><div class="two" style="margin-top:20px">
+ <div class="card hero span2"><h2>${L?"Plate Check score":"Take your first Plate Check"}</h2>${L?`<div class="big">${res.score}<span style="font-size:20px">/100</span></div><p style="opacity:.9;margin-bottom:14px">${due?"It’s been over 3 months. Time to re-check.":"Last checked "+fmtD(L.date)+". Re-check due in 3 months."}</p>`:`<p style="opacity:.9;margin:6px 0 14px">See which nutrients are covered and which gaps food can fix.</p>`}<button class="btn" data-go="${L&&!due?"results":"check"}">${L&&!due?"View results":L?"Re-check now":"Begin · 2 min"}</button></div>
+ <div class="card do"><h3>Do this week</h3><p class="sm mut" style="margin-top:6px">${k[0]}</p></div><div class="card dont"><h3>Avoid</h3><p class="sm mut" style="margin-top:6px">${k[1]}</p></div>
+ <div class="card span2 row sp"><div><h3>Today’s log</h3><p class="sm mut">${lg?Object.values(lg).reduce((a,b)=>a+b,0)+" servings logged":"Nothing logged yet (optional)"}</p></div><button class="btn ghost" data-go="track">Open tracker</button></div></div>`}
+function check(){const c=S.child,fs=F.filter(f=>ok(f,c));if(!draft.f)draft.f={...(S.checks.at(-1)?.freq||{})};
+ return`<h1>A typical week</h1><p class="mut" style="margin:8px 0 18px">How often does ${esc(c.name)} eat each food?</p><div class="card">${fs.map(f=>`<div class="food"><div class="row"><div class="em">${f[1][0]}</div><div class="grow"><b>${f[1]}</b><div class="sm mut">${f[4]}</div></div></div><div class="seg">${FQ.map((q,i)=>`<button data-f="${f[0]}:${i}" class="${(draft.f[f[0]]||0)==i?"on":""}">${q}</button>`).join("")}</div></div>`).join("")}</div>`}
+function results(){const c=S.child,L=S.checks.at(-1),P=S.checks.at(-2);if(!L)return"<p>No check yet.</p>";const R=calc(L.freq,c),Q=P&&calc(P.freq,c);
+ const nm=Object.fromEntries(N.map(n=>[n[0],n]));
+ return`<p class="mut">${fmtD(L.date)}</p><h1>${esc(c.name)}’s results</h1>
+ <div class="two" style="margin-top:18px"><div class="card hero span2"><div class="row sp"><div><div class="big">${R.score}</div><div style="opacity:.9">overall coverage score${Q?` · ${R.score-Q.score>=0?"+":""}${R.score-Q.score} since last check`:""}</div></div><button class="btn" data-act="print">Share report</button></div></div>
+ ${R.flags.length?`<div class="card span2 bad"><h3>Worth a chat with a doctor</h3><p class="sm" style="margin-top:6px">${R.flags.join(" ")} Consider a free doctor consult.</p></div>`:""}
+ ${N.map(([k,l,u])=>{const x=R.r[k],tf=x.top?.map(f=>f[1]).join(" or ")||"";return`<div class="card"><div class="row">${ring(x.cov,x.st)}<div class="grow"><div class="row sp"><h3>${l}</h3><span class="pill ${x.st}">${x.st=="ok"?"Covered":x.st=="mid"?"Borderline":"Gap"}</span></div><div class="sm mut">${x.have.toFixed(1)} of ${x.need} ${u} per day${Q?` · ${Math.round((x.cov-Q.r[k].cov)*100)>=0?"+":""}${Math.round((x.cov-Q.r[k].cov)*100)}% vs last`:""}</div></div></div>
+ <p class="sm" style="margin-top:12px">${x.st=="ok"?"No product needed. Keep the current plate.":x.fix?`<b>Fix with food.</b> Add more ${tf} to the meals ${esc(c.name)} already accepts.`:`<b>Food alone may not close this.</b> Ask your doctor whether a supplement fits. This is a product candidate.`}</p></div>`}).join("")}
+ </div><p class="sm mut" style="margin-top:18px">Guidance only, not a diagnosis. Reference values are approximate and should be reviewed by a paediatrician.</p>`}
+function track(){const c=S.child,lg=S.logs[day]||{},cv=dayCov(c,lg),days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toLocaleDateString("en-CA")}),fs=F.filter(f=>ok(f,c));
+ const hist=Object.keys(S.logs).sort().reverse().filter(d=>Object.values(S.logs[d]).some(v=>v));
+ return`<h1>Tracker</h1><div class="card" style="margin:18px 0"><div class="week">${days.map(d=>{const a=dayCov(c,S.logs[d]||{}),m=a.reduce((x,y)=>x+y,0)/5;return`<button data-day="${d}" class="${d==day?"sel":""} ${m>0?"on":""}"><i style="height:${Math.max(6,m*70)}px"></i>${new Date(d+"T00:00").toLocaleDateString("en",{weekday:"narrow"})}</button>`}).join("")}</div></div>
+ <div class="two"><div class="card"><div class="row sp"><h2>${day==today()?"Today":fmtD(day)}</h2><span class="sm mut">tap + to log</span></div>${fs.map(f=>`<div class="row sp food"><div class="row"><div class="em">${f[1][0]}</div><div><b>${f[1]}</b><div class="sm mut">${f[4]}</div></div></div><div class="cnt"><button data-lg="${f[0]}:-1">−</button><span>${lg[f[0]]||0}</span><button data-lg="${f[0]}:1">+</button></div></div>`).join("")}</div>
+ <div class="stack"><div class="card"><h2>Day coverage</h2>${N.map(([k,l],i)=>`<div style="margin-top:12px"><div class="row sp sm"><span>${l}</span><span class="mut">${Math.round(cv[i]*100)}%</span></div><div class="bar"><i style="width:${cv[i]*100}%"></i></div></div>`).join("")}</div>
+ <div class="card"><h2>History</h2>${hist.length?hist.slice(0,10).map(d=>`<div class="food sm"><b>${fmtD(d)}</b><div class="mut">${Object.entries(S.logs[d]).filter(e=>e[1]).map(e=>F.find(f=>f[0]==e[0])[1]+" ×"+e[1]).join(", ")}</div></div>`).join(""):`<p class="sm mut" style="margin-top:8px">Logged days will appear here.</p>`}</div></div></div>`}
+function me(){const c=S.child;return`<h1>Profile</h1><div class="two" style="margin-top:18px"><div class="card"><div class="row"><div class="em" style="width:52px;height:52px;font-size:22px">${esc(c.name)[0]||"•"}</div><div><h2>${esc(c.name)}</h2><div class="sm mut">${c.age} yrs · ${c.weight} kg · ${{veg:"Vegetarian",egg:"Eggetarian",non:"Non-veg"}[c.diet]}</div></div></div><p class="sm mut" style="margin:14px 0 8px">Goals</p><div class="chips">${c.goals.length?c.goals.map(g=>`<span class="pill ok">${g}</span>`).join(""):"<span class='sm mut'>None selected</span>"}</div><p class="sm mut" style="margin-top:14px">Parent: ${esc(S.parent)}</p>
+ <div class="row" style="margin-top:18px"><button class="btn ghost" data-act="edit">Edit details</button><button class="btn ghost" data-act="export">Export data</button></div><button class="chip" style="margin-top:12px;color:var(--warn)" data-act="reset">Delete all data</button></div>
+ <div class="card"><h2>Check history</h2>${S.checks.length?[...S.checks].reverse().map(k=>{const r=calc(k.freq,c);return`<div class="row sp food"><div><b>${fmtD(k.date)}</b><div class="sm mut">${N.filter(([x])=>r.r[x].st=="bad").map(n=>n[1]).join(", ")||"No gaps"}</div></div><span class="pill ${r.score>=85?"ok":r.score>=60?"mid":"bad"}">${r.score}</span></div>`}).join(""):`<p class="sm mut" style="margin-top:8px">Your Plate Checks will show here.</p>`}</div></div>`}
+function fab(){const f=$("#fab");f.innerHTML=S.child&&view=="check"?`<button class="btn" data-act="done">See my results →</button>`:""}
+function render(){if(!S.child){$("#nav").style.display="none";$("#main").innerHTML=onboard();$("#fab").innerHTML="";return}
+ nav();const v={home,check,results,track,me}[view]||home;$("#main").innerHTML=v();fab();scrollTo(0,0)}
+function go(v){view=v;location.hash=v;render()}
+// ---- EVENTS ----
+function report(){const c=S.child,L=S.checks.at(-1);if(!L)return;const R=calc(L.freq,c);
+ $("#report").innerHTML=`<h1>Plate Check report</h1><p>${esc(c.name)} · ${c.age} yrs · ${c.weight} kg · ${fmtD(L.date)}</p><table><tr><th>Nutrient</th><th>Intake/day</th><th>Need/day</th><th>Coverage</th></tr>${N.map(([k,l,u])=>`<tr><td>${l}</td><td>${R.r[k].have.toFixed(1)} ${u}</td><td>${R.r[k].need} ${u}</td><td>${Math.round(R.r[k].cov*100)}%</td></tr>`).join("")}</table><p>${R.flags.join(" ")||"No red flags."}</p><p><small>Estimated from a parent-reported typical week. Guidance, not a diagnosis. Please review with your paediatrician.</small></p>`}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.go)return go(d.go);
+ if(d.diet){ob.diet=d.diet;ob.name=$("#cn").value;ob.age=$("#ca").value;ob.weight=$("#cw").value;return render()}
+ if(d.gr!=null){ob.growth=+d.gr;ob.gset=1;ob.name=$("#cn").value;ob.age=$("#ca").value;ob.weight=$("#cw").value;return render()}
+ if(d.goal){const g=ob.goals,i=g.indexOf(d.goal);i<0?g.push(d.goal):g.splice(i,1);return render()}
+ if(d.f){const[k,v]=d.f.split(":");draft.f[k]=+v;t.parentElement.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i==+v));return}
+ if(d.day){day=d.day;return render()}
+ if(d.lg){const[k,v]=d.lg.split(":"),l=S.logs[day]=S.logs[day]||{};l[k]=Math.max(0,(l[k]||0)+ +v);save();return render()}
+ const a=d.act;if(!a)return;
+ if(a=="ob1"){ob.parent=$("#pn").value.trim()||"there";step=1;render()}
+ if(a=="ob2"){ob.name=$("#cn").value.trim();ob.age=+$("#ca").value;ob.weight=+$("#cw").value;if(!ob.name||!ob.weight||!ob.diet)return alert("Please fill in name, weight and food preference.");step=2;render()}
+ if(a=="ob3"){S.parent=ob.parent;S.child={name:ob.name,age:ob.age,weight:ob.weight,diet:ob.diet,growth:!!ob.growth,goals:ob.goals};save();go("home")}
+ if(a=="done"){const n=Object.values(draft.f).filter(v=>v>0).length;if(!n)return alert("Tick at least one food your child eats.");S.checks.push({date:today(),freq:draft.f});draft={};save();go("results")}
+ if(a=="print"){report();print()}
+ if(a=="edit"){ob={...S.child,parent:S.parent,gset:1};step=1;S.child=null;render()}
+ if(a=="export"){const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),u=document.createElement("a");u.href=URL.createObjectURL(b);u.download="plate-check-data.json";u.click()}
+ if(a=="reset"&&confirm("Delete all Plate Check data from this device?")){S={child:null,checks:[],logs:{}};ob={goals:[]};step=0;try{localStorage.removeItem("pc")}catch(x){}render()}});
+addEventListener("hashchange",()=>{view=location.hash.slice(1)||"home";render()});
+render();
+</script></body></html>
